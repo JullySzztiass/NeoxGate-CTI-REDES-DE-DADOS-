@@ -58,7 +58,7 @@ Debian 12 (`srv-linux.ad.neoxgate.lab`) concentra aplicação, banco, MQTT, sysl
 | Zabbix server | Armazena dados, avalia triggers e gera alertas | 10051/TCP |
 | Zabbix Agent 2 | Monitora o servidor e lê arquivos de log | 10050/TCP |
 | rsyslog | Syslog central | 514/UDP e TCP |
-| dnsmasq | DNS local com os nomes do laboratório | 53 |
+| dnsmasq | DNS local com os nomes do laboratório (hoje o DNS dos usuários é o do Kali) | 53 |
 | Grafana | Instalado com o plugin do Zabbix, ainda sem painéis | 3000/TCP |
 
 ## Aplicação de cadastro
@@ -67,7 +67,7 @@ Roda no Apache em `/clientes` e permite o cadastro de clientes no banco `appclie
 
 **Controle de acesso.** O arquivo `appclientes.conf` do Apache usa `Require ip` para liberar somente as VLANs 5 e 8 e o próprio servidor. A VLAN 3 recebe `403 Forbidden`, como o briefing pede. A prova está no acesso feito a partir do `SRV-WIN` (VLAN 3); para demonstrar a aplicação funcionando, o acesso precisa vir de uma máquina das VLANs 5 ou 8.
 
-**Limitação.** A aplicação não tem login, então os logs do Apache registram só o IP de origem e não quem acessou. Detalhes e impacto na LGPD em [seguranca.md](09-seguranca.md#limitações-a-documentar).
+**Limitação.** A aplicação não tem login, então os logs do Apache registram só o IP de origem e não quem acessou. Detalhes e impacto na LGPD em [segurança](09-seguranca.md#limitações-a-documentar).
 
 ## Testes realizados
 

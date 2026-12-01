@@ -15,12 +15,12 @@ A matriz abaixo relaciona os requisitos do briefing ao estado registrado em **10
 |-----------|----------|------|
 | VLANs 3 (servidores), 5 (colaboradores), 8 (TI) e 10 (IoT) | :white_check_mark: | [Switches](05-switches.md#switch-da-matriz) |
 | Firewall com controle de navegação | :construction: Políticas de saída criadas; servidores ainda usam placas temporárias de internet | [Firewalls](06-firewalls.md#políticas-de-firewall) |
-| VLAN 5 acessa as aplicações; VLAN 8 acessa servidores por portas definidas e os colaboradores | :white_check_mark: Políticas 4 a 7 | [Firewalls](06-firewalls.md#políticas-de-firewall) |
+| VLAN 5 acessa as aplicações; VLAN 8 acessa servidores por portas definidas e os colaboradores | :white_check_mark: Políticas 4 a 7 configuradas; teste entre VLANs não registrado | [Firewalls](06-firewalls.md#políticas-de-firewall) |
 | Somente equipamentos autorizados acessam a rede | :grey_question: | |
 | Acesso remoto ao servidor Windows com SSO e dupla autenticação | :hourglass_flowing_sand: | [Pendências](10-pendencias.md) |
 | VPN firewall ↔ nuvem (banco de dados) | :hourglass_flowing_sand: Faixas definidas, sem configuração | [VPN](07-vpn.md#desenho) |
 | VPN matriz ↔ filial | :construction: Matriz configurada, túnel não estabeleceu | [VPN](07-vpn.md#estado-em-10112026) |
-| PCs da matriz isolados dos PCs da filial | :white_check_mark: Nenhuma política liga os dois lados | [Segurança](09-seguranca.md#controles-aplicados) |
+| PCs da matriz isolados dos PCs da filial | :white_check_mark: Por desenho: nenhuma política liga os dois lados (a filial ainda não está conectada) | [Segurança](09-seguranca.md#controles-aplicados) |
 
 ## Filial
 

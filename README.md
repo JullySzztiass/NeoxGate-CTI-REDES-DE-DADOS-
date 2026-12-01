@@ -20,7 +20,8 @@
   <a href="#desenvolvedorescontribuintes-octocat">Equipe</a>
 </p>
 
-> :warning: **Projeto em desenvolvimento**  \n> Documentação atualizada em 24/11/2026, com base nos registros técnicos de 10/11/2026.
+> :warning: **Projeto em desenvolvimento**  
+> Documentação atualizada em 01/12/2026, com base nos registros técnicos de 10/11/2026.
 
 ## Descrição
 
@@ -62,10 +63,10 @@ Detalhe por requisito em [docs/01-requisitos.md](docs/01-requisitos.md).
 
 | Frente | Situação |
 |--------|----------|
-| Servidores da matriz (ESXi, Active Directory, servidor Linux) | :white_check_mark: Concluído |
-| Monitoramento (Zabbix, syslog) e IoT emulado | :white_check_mark: Concluído na matriz |
-| Aplicação de cadastro com controle de acesso por VLAN | :white_check_mark: Funcionando, com banco local |
-| Switch da matriz | :white_check_mark: Concluído |
+| Servidores da matriz (ESXi, Active Directory, servidor Linux) | :white_check_mark: Em operação, com pendências ([lista](docs/10-pendencias.md)) |
+| Monitoramento (Zabbix, syslog) e IoT emulado | :white_check_mark: Em operação na matriz |
+| Aplicação de cadastro com controle de acesso por VLAN | :white_check_mark: Implantada, com banco local |
+| Switch da matriz | :white_check_mark: Configurado |
 | Switch da filial | :construction: Configuração inicial provisória |
 | Firewall e VPN matriz–meio–filial | :construction: Túnel matriz–meio ainda não estabeleceu |
 | Banco na nuvem, anel de VPN, filial completa, acesso remoto com dupla autenticação | :hourglass_flowing_sand: Pendente |

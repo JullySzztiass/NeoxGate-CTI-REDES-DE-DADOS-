@@ -19,7 +19,8 @@ Definidas pelo briefing e refletidas nas políticas abaixo.
 |------|-------|
 | Modelo | Fortinet FortiGate 40F |
 | Sistema operacional | FortiOS 7.4.12 (build 2902) |
-| VDOM | `FGT-VDOM-MTZ-SENAI` |
+| Identificação no projeto | `FGT-VDOM-MTZ-SENAI` |
+| VDOM | `NEOXGATE` (a confirmar) |
 
 | Interface | Função | Estado (10/11/2026) |
 |-----------|--------|---------------------|
@@ -69,7 +70,8 @@ O meio decide quem passa para onde. Políticas provisórias entre servidores e I
 | Item | Valor |
 |------|-------|
 | Modelo | FortiGate (a confirmar) |
-| VDOM | `FGT-VDOM-FILIAL-SENAI` |
+| Identificação no projeto | `FGT-VDOM-FILIAL-SENAI` |
+| VDOM | `NEOXGATE` |
 | `lan1` | LAN, up |
 | `lan2` | WAN, por DHCP, down (sem link) |
 

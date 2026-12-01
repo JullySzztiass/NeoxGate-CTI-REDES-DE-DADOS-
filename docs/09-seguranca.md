@@ -25,7 +25,7 @@ Devem constar na entrega final.
 
 - [ ] Trocar todas as senhas de teste: MariaDB do Zabbix, Mosquitto (`iot_sensor` e `zbx_bridge`), Admin do Zabbix, admin do Grafana, SSH e contas das VMs
 - [ ] Revogar o token da API do Zabbix usado para criar os dashboards
-- [ ] Tirar da regra do Apache o IP de teste `172.16.32.37`
+- [ ] Tirar da regra do Apache o IP de teste da rede da escola
 - [ ] Restringir a interface do Zabbix e a porta 3000 do Grafana à VLAN 8 e ao próprio servidor
 - [ ] Desconectar as placas temporárias de internet e conferir com `ip -br a` que o servidor usa só a rede do projeto
 - [ ] Desligar o SSH do ESXi e do SRV-WIN, se não forem mais usados, e trocar a senha da iDRAC

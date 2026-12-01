@@ -66,4 +66,4 @@ A faixa 172.31.0.12/30 foi proposta porque a tabela original previa uma só faix
 | SRV-LINUX | 10.0.3.20 | 3 | Aplicação, banco, MQTT, syslog e Zabbix |
 | iot-matriz | 10.0.10.10 | 10 | Dispositivo IoT emulado |
 
-O DNS dos usuários para `neoxgate.lab` fica no Kali; o AD responde apenas pela zona `ad.neoxgate.lab`.
+O Kali é uma VM no VirtualBox (`eth0` 192.168.200.50/24) usada para acessar a `lan1` dos firewalls. É também onde fica o DNS dos usuários para `neoxgate.lab`; o AD responde apenas pela zona `ad.neoxgate.lab`.

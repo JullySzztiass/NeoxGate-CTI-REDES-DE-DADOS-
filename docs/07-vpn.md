@@ -21,9 +21,11 @@ graph LR
 | Matriz ↔ Nuvem | Matriz | AWS | Acesso ao banco de dados |
 | Filial ↔ Nuvem | Filial | AWS | Acesso ao banco de dados |
 
+O nome do túnel é local a cada firewall: o túnel entre matriz e meio é `VPN-MTZ-MEIO` na matriz e `VPN-MEIO-MTZ` no meio (o mesmo vale para `VPN-FIL-MEIO` e `VPN-MEIO-FIL`).
+
 Todos são IPsec site-to-site (IKEv2). Matriz e filial só se alcançam pelo meio, e a nuvem fecha o anel: se um link falhar, a comunicação segue pelo caminho restante. As políticas liberam apenas servidores e IoT entre as pontas ([segurança](09-seguranca.md#controles-aplicados)).
 
-**Roteamento.** Hoje as rotas pelos túneis são estáticas ([configs](../configs/)). O OSPF está previsto para o failover do anel, mas ainda não foi configurado.
+**Roteamento.** Nas configurações atuais as rotas pelos túneis são estáticas ([configs](../configs/)). O projeto indica OSPF para o failover do anel, mas a configuração ainda não está registrada.
 
 ## Estado em 10/11/2026
 
