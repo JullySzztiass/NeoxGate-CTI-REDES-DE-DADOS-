@@ -14,6 +14,7 @@ Base: registros de 10/11/2026. A situação de cada requisito está em [01-requi
 | Firewall | Pedir à CTI reserva de DHCP para a `lan2` da matriz e a `port1` do meio | Evita que o túnel caia se o IP mudar |
 | Firewall | Navegação da filial pelo firewall da matriz | Exigência do briefing |
 | Firewall | Liberar até 10.0.3.10 as portas do AD para as VLANs 5 e 8 | DNS, Kerberos, LDAP, SMB, RPC e tempo |
+| Firewall | Incluir o IoT2 (10.0.10.20) nas políticas 12 e 13 | Hoje só o IoT1 (10.0.10.10) está liberado |
 | Switch | Definir a função das portas Gi1/0/1 a Gi1/0/5 do switch da filial | |
 | Switch | Definir a VLAN dos PCs da filial e a separação da rede IoT | |
 | Switch / Firewall | Configurar o link entre o switch e o firewall da filial | |
@@ -27,11 +28,13 @@ Base: registros de 10/11/2026. A situação de cada requisito está em [01-requi
 | Servidores | Monitorar o SRV-WIN no Zabbix | Agente do Windows e template `Windows by Zabbix agent` |
 | Servidores | DNS único: integrar o AD e o DNS do Kali | Hoje são duas zonas separadas; a política 11 só libera DNS para o 10.0.3.20 |
 | Servidores | Serviço systemd para o emulador IoT subir sozinho | Hoje roda à mão |
+| Servidores | Implantar e monitorar o IoT2 (10.0.10.20) no Zabbix | Hoje só o IoT1 é monitorado |
 | Servidores | Teste de reinicialização de todas as VMs e do switch | Confirma a persistência das rotas e dos serviços |
 | Servidores | Painéis do Grafana | Opcional; já está instalado |
 | Rede / Servidores | Monitorar switch e firewall por SNMP | Itens no Zabbix |
 | Rede / Servidores | Remover as placas temporárias de internet (SRV-LINUX, SRV-WIN e IoT) | Quando o firewall entregar a saída de internet |
-| Rede / Servidores | Filial completa, com IoT e alarme, e host `IOT-FILIAL` no Zabbix | O alarme precisa soar nos dois escritórios |
+| Rede / Servidores | Filial completa, com o IoT3 (10.1.10.10) e alarme, e host `IOT-FILIAL` no Zabbix | O alarme precisa soar nos dois escritórios |
+| Rede / Servidores | Definir o servidor e as faixas de DHCP das VLANs 5 e 8 e dos PCs da filial | Endereçamento oficial é por DHCP, sem registro de quem o entrega |
 | VPN | Definir o protocolo de roteamento do anel (OSPF indicado no projeto; hoje as rotas são estáticas) e o tempo de convergência | |
 | VPN | Anel de VPN entre matriz, filial e nuvem | Falta o firewall do meio e a nuvem |
 | Todas | Itens do [checklist de segurança](09-seguranca.md#checklist-antes-da-entrega) | Antes da entrega |

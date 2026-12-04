@@ -37,7 +37,7 @@ A matriz abaixo relaciona os requisitos do briefing ao estado registrado em **10
 
 | Requisito | Situação | Onde |
 |-----------|----------|------|
-| Sensores de presença, luz e distância em rede apartada (VLAN 10) | :construction: Matriz atendida (emulado); filial pendente | [Monitoramento e IoT](04-monitoramento-iot.md) |
+| Sensores de presença, luz e distância em rede apartada (VLAN 10) | :construction: IoT1 da matriz emulado e monitorado; IoT2 e IoT3 (filial) pendentes | [Monitoramento e IoT](04-monitoramento-iot.md) |
 | Alarme acionado em matriz e filial quando o sensor foge do padrão | :construction: Matriz: alerta no Zabbix; filial pendente | [Monitoramento e IoT](04-monitoramento-iot.md#alertas-triggers) |
 
 ## Rede VPN

@@ -19,15 +19,15 @@ Os diagramas do projeto (topologia solicitada pela CTI e protótipo 1.2 da matri
 
 ### Redes internas
 
-| Local | VLAN | Uso | Faixa |
-|-------|------|-----|-------|
-| Matriz | 3 | Servidores | 10.0.3.0/24 (gateway 10.0.3.1 no firewall) |
-| Matriz | 5 | Colaboradores | 10.0.5.0/24 |
-| Matriz | 8 | TI | 10.0.8.0/24 |
-| Matriz | 10 | IoT | 10.0.10.0/24 (gateway 10.0.10.1 no firewall) |
-| Filial | — | PCs | 10.1.5.0/24 |
-| Filial | 10 | IoT | 10.1.10.0/24 |
-| Nuvem | — | VPC do banco de dados | 10.1.1.0/24 |
+| Local | VLAN | Uso | Faixa | Endereçamento |
+|-------|------|-----|-------|---------------|
+| Matriz | 3 | Servidores | 10.0.3.0/24 (gateway 10.0.3.1 no firewall) | IP fixo |
+| Matriz | 5 | Colaboradores | 10.0.5.0/24 | DHCP |
+| Matriz | 8 | TI | 10.0.8.0/24 | DHCP |
+| Matriz | 10 | IoT | 10.0.10.0/24 (gateway 10.0.10.1 no firewall) | IP fixo |
+| Filial | — | PCs | 10.1.5.0/24 | DHCP |
+| Filial | 10 | IoT | 10.1.10.0/24 | IP fixo |
+| Nuvem | — | VPC do banco de dados | 10.1.1.0/24 | — |
 
 ### Firewalls
 
@@ -58,12 +58,16 @@ A faixa 172.31.0.12/30 foi proposta porque a tabela original previa uma só faix
 | ESXi (gerência) | 172.16.31.38 | Rede da escola |
 | iDRAC do servidor | 172.16.9.4 | Rede da escola |
 
-### Hosts da matriz
+### Hosts com IP fixo
 
-| Máquina | IP | VLAN | Função |
-|---------|-----|------|--------|
-| SRV-WIN | 10.0.3.10 | 3 | Active Directory e DNS do domínio `ad.neoxgate.lab` |
-| SRV-LINUX | 10.0.3.20 | 3 | Aplicação, banco, MQTT, syslog e Zabbix |
-| iot-matriz | 10.0.10.10 | 10 | Dispositivo IoT emulado |
+| Local | Máquina | IP | VLAN | Função |
+|-------|---------|-----|------|--------|
+| Matriz | Windows Server (`SRV-WIN`) | 10.0.3.10 | 3 | Active Directory e DNS do domínio `ad.neoxgate.lab` |
+| Matriz | Linux Server (`SRV-LINUX`) | 10.0.3.20 | 3 | Aplicação, banco, MQTT, syslog e Zabbix |
+| Matriz | IoT1 (`iot-matriz`) | 10.0.10.10 | 10 | Dispositivo IoT emulado |
+| Matriz | IoT2 | 10.0.10.20 | 10 | Dispositivo IoT; implantação ainda sem registro |
+| Filial | IoT3 | 10.1.10.10 | 10 | Dispositivo IoT; implantação ainda sem registro |
+
+As máquinas das VLANs 5 e 8 e os PCs da filial recebem endereço por DHCP. O servidor e as faixas do DHCP ainda não estão registrados ([pendências](10-pendencias.md)).
 
 O Kali é uma VM no VirtualBox (`eth0` 192.168.200.50/24) usada para acessar a `lan1` dos firewalls. É também onde fica o DNS dos usuários para `neoxgate.lab`; o AD responde apenas pela zona `ad.neoxgate.lab`.

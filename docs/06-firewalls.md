@@ -44,6 +44,8 @@ Definidas pelo briefing e refletidas nas políticas abaixo.
 | 12 | SRV-para-IOT | 10.0.3.20 e 10.0.3.10 → 10.0.10.10 | PING, HTTP, HTTPS |
 | 13 | IOT-para-SRV-monitor | 10.0.10.10 → 10.0.3.20 | PING, MQTT-IOT, SYSLOG-UDP-514, SYSLOG-TCP-514 |
 
+As políticas 12 e 13 citam apenas o IoT1 (10.0.10.10). O IoT2 (10.0.10.20) ainda precisa ser incluído ([pendências](10-pendencias.md)).
+
 **Política 13.** Libera o monitoramento do IoT e continua restrita a esse par de hosts, com `logtraffic all`. O serviço `SYSLOG` padrão cobre só UDP 514, e o `RSH` (TCP 514 com porta de origem 512–1023) não serve para syslog TCP; por isso foram criados `SYSLOG-UDP-514` e `SYSLOG-TCP-514` ([configs/fortigate-matriz.txt](../configs/fortigate-matriz.txt)).
 
 Verificação: `diagnose debug flow` filtrado por origem 10.0.10.10, destino 10.0.3.20 e porta 514 deve mostrar `Allowed by Policy-13`. Se o firewall libera e o servidor não recebe, confira no SRV-LINUX se o rsyslog escuta em 514 (`ss -lntu | grep 514`) e se o firewall do próprio servidor libera a porta.

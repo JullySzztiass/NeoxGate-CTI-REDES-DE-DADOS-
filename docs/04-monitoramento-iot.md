@@ -4,7 +4,7 @@ O Zabbix 7.0 monitora o dispositivo IoT emulado e os serviços do `SRV-LINUX`, a
 
 ## Dispositivo IoT emulado
 
-O dispositivo IoT é emulado em uma VM Debian 12 sem interface gráfica (`iot-matriz`, 10.0.10.10, VLAN 10). O script bash `/opt/iot/emulador.sh` envia por MQTT, a cada 5 segundos, as leituras de movimento (`pir`), luz (`ldr`) e distância (`dist`). Se houver movimento, luz acima de 2000 ou presença a menos de 30 cm, o campo `alarme` sobe para 1. A senha do MQTT é pedida na hora, sem ficar gravada.
+O dispositivo IoT é emulado em uma VM Debian 12 sem interface gráfica (IoT1, `iot-matriz`, 10.0.10.10, VLAN 10). O script bash `/opt/iot/emulador.sh` envia por MQTT, a cada 5 segundos, as leituras de movimento (`pir`), luz (`ldr`) e distância (`dist`). Se houver movimento, luz acima de 2000 ou presença a menos de 30 cm, o campo `alarme` sobe para 1. A senha do MQTT é pedida na hora, sem ficar gravada. Os endereços do IoT2 e do IoT3 estão em [02-arquitetura.md](02-arquitetura.md#hosts-com-ip-fixo); ainda não há registro da implantação nem do monitoramento deles no Zabbix.
 
 O script aceita quatro cenários para teste:
 
@@ -21,7 +21,7 @@ O emulador nunca fala direto com o Zabbix. O dado segue dois caminhos independen
 
 ```mermaid
 graph LR
-    subgraph V10["VLAN 10 · IoT (10.0.10.10)"]
+    subgraph V10["VLAN 10 · IoT1 (10.0.10.10)"]
         EMU["Emulador (bash)<br/>leituras a cada 5 s"]
         RSI["rsyslog do IoT"]
     end
