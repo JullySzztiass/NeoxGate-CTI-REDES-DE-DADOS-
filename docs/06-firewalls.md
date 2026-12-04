@@ -22,11 +22,6 @@ Definidas pelo briefing e refletidas nas políticas abaixo.
 | Identificação no projeto | `FGT-VDOM-MTZ-SENAI` |
 | VDOM | `NEOXGATE` (a confirmar) |
 
-| Interface | Função | Estado (10/11/2026) |
-|-----------|--------|---------------------|
-| `lan1` | LAN | up |
-| `lan2` | WAN, por DHCP | up |
-
 ### Políticas de firewall
 
 | ID | Nome | Origem → destino | Serviços |
@@ -44,25 +39,21 @@ Definidas pelo briefing e refletidas nas políticas abaixo.
 | 12 | SRV-para-IOT | 10.0.3.20 e 10.0.3.10 → 10.0.10.10 | PING, HTTP, HTTPS |
 | 13 | IOT-para-SRV-monitor | 10.0.10.10 → 10.0.3.20 | PING, MQTT-IOT, SYSLOG-UDP-514, SYSLOG-TCP-514 |
 
-As políticas 12 e 13 citam apenas o IoT1 (10.0.10.10). O IoT2 (10.0.10.20) ainda precisa ser incluído ([pendências](10-pendencias.md)).
-
 **Política 13.** Libera o monitoramento do IoT e continua restrita a esse par de hosts, com `logtraffic all`. O serviço `SYSLOG` padrão cobre só UDP 514, e o `RSH` (TCP 514 com porta de origem 512–1023) não serve para syslog TCP; por isso foram criados `SYSLOG-UDP-514` e `SYSLOG-TCP-514` ([configs/fortigate-matriz.txt](../configs/fortigate-matriz.txt)).
 
 Verificação: `diagnose debug flow` filtrado por origem 10.0.10.10, destino 10.0.3.20 e porta 514 deve mostrar `Allowed by Policy-13`. Se o firewall libera e o servidor não recebe, confira no SRV-LINUX se o rsyslog escuta em 514 (`ss -lntu | grep 514`) e se o firewall do próprio servidor libera a porta.
 
-As políticas que ainda faltam (interface `VPN-MTZ-MEIO` e portas do AD) estão em [10-pendencias.md](10-pendencias.md).
+Ainda faltam: o IoT2 (10.0.10.20) nas políticas 12 e 13, que hoje citam só o IoT1; as políticas da interface `VPN-MTZ-MEIO`; e as portas do AD ([pendências](10-pendencias.md)).
 
 ### Conectividade com a internet
 
-Em 21/10/2026, pelo CLI, o ping para o gateway da WAN e para 8.8.8.8 funcionou, mas o ping para `google.com` falhou na resolução de nome, indicando problema de DNS ainda não confirmado. Como a WAN mudou desde então (hoje 172.16.31.0/24), a verificação deve ser refeita com `get router info routing-table all` e `execute ping 8.8.8.8`.
+O teste de internet pelo CLI (`ping` para 8.8.8.8 e para `google.com`) precisa ser refeito: o último registro, de 21/10/2026, é anterior à mudança da WAN e indicou falha apenas na resolução de nome.
 
 ## Firewall do meio
 
 | Item | Valor |
 |------|-------|
 | Modelo | FortiGate-VM (sem VDOM) |
-| `port1` | WAN, por DHCP, up |
-| `port2` | Sem uso, up |
 | Criptografia disponível | Apenas DES e NULL ([diferenças em relação à produção](07-vpn.md#diferenças-entre-laboratório-e-produção)) |
 
 O meio decide quem passa para onde. Políticas provisórias entre servidores e IoT (`MTZ-para-FIL-IoT` e `FIL-IoT-para-MTZ`) usam a `port1` como saída até o túnel da filial existir; depois a interface passa a ser `VPN-MEIO-FIL` ([configs/fortigate-meio.txt](../configs/fortigate-meio.txt)).
@@ -74,7 +65,5 @@ O meio decide quem passa para onde. Políticas provisórias entre servidores e I
 | Modelo | FortiGate (a confirmar) |
 | Identificação no projeto | `FGT-VDOM-FILIAL-SENAI` |
 | VDOM | `NEOXGATE` |
-| `lan1` | LAN, up |
-| `lan2` | WAN, por DHCP, down (sem link) |
 
 Funções previstas: controle de acesso à internet e à nuvem, navegação encaminhada pela matriz (atravessa o meio e sai pela `lan2` da matriz com NAT, em etapa posterior), bloqueio entre PCs da filial e da matriz e terminação das VPNs.

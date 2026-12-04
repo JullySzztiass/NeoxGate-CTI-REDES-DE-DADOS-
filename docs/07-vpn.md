@@ -4,7 +4,7 @@ Faixas dos túneis em [02-arquitetura.md](02-arquitetura.md). Configurações em
 
 ## Desenho
 
-O diagrama do projeto prevê duas VPNs, da filial e da matriz, passando pelo firewall do meio. O túnel direto matriz–filial montado no início foi substituído por dois túneis; objetos, políticas e o isolamento dos PCs continuam valendo. O anel fecha em filial → meio → matriz → nuvem → filial.
+O diagrama do projeto prevê que as VPNs da filial e da matriz passem pelo firewall do meio. O anel fecha em filial → meio → matriz → nuvem → filial.
 
 ```mermaid
 graph LR
@@ -14,16 +14,9 @@ graph LR
     NUV -->|VPN| FIL
 ```
 
-| Túnel | Origem | Destino | Finalidade |
-|-------|--------|---------|------------|
-| `VPN-FIL-MEIO` | Filial (`lan2`) | Meio (`port1`) | Comunicação entre escritórios |
-| `VPN-MTZ-MEIO` | Matriz (`lan2`) | Meio (`port1`) | Comunicação entre escritórios |
-| Matriz ↔ Nuvem | Matriz | AWS | Acesso ao banco de dados |
-| Filial ↔ Nuvem | Filial | AWS | Acesso ao banco de dados |
-
 O nome do túnel é local a cada firewall: o túnel entre matriz e meio é `VPN-MTZ-MEIO` na matriz e `VPN-MEIO-MTZ` no meio (o mesmo vale para `VPN-FIL-MEIO` e `VPN-MEIO-FIL`).
 
-Todos são IPsec site-to-site (IKEv2). Matriz e filial só se alcançam pelo meio, e a nuvem fecha o anel: se um link falhar, a comunicação segue pelo caminho restante. As políticas liberam apenas servidores e IoT entre as pontas ([segurança](09-seguranca.md#controles-aplicados)).
+Todos os túneis são IPsec site-to-site (IKEv2). Matriz e filial só se alcançam pelo meio, e a nuvem fecha o anel: se um link falhar, a comunicação segue pelo caminho restante. As políticas liberam apenas servidores e IoT entre as pontas ([segurança](09-seguranca.md#controles-aplicados)).
 
 **Roteamento.** Nas configurações atuais as rotas pelos túneis são estáticas ([configs](../configs/)). O projeto indica OSPF para o failover do anel, mas a configuração ainda não está registrada.
 
@@ -57,5 +50,3 @@ Pontos que precisam constar no relatório e na apresentação à banca.
 |-------|-------------|----------|
 | Criptografia | `des-sha256` com DH 14: o FortiGate-VM do meio só oferece DES e NULL (causa provável: licença de avaliação, não confirmada com `get system status`) | `aes256-sha256` com DH 14, como na primeira versão da matriz, com a mesma topologia e as mesmas políticas |
 | IPs dos túneis | `remote-gw` fixo apontando para IPs entregues por DHCP (172.16.31.30 e 172.16.31.43); se mudarem, o túnel cai | Reserva de DHCP pela CTI ou IP fixo |
-
-**Persistência no FortiGate.** Cada bloco `set … next … end` já grava na configuração em execução, que sobrevive a reinício; não existe "salvar". Faça backup (Configuration > Backup) antes de mudanças grandes e anexe ao relatório. Reverter um snapshot da VM desfaz o que foi feito depois dele.

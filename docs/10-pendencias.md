@@ -30,11 +30,13 @@ Base: registros de 10/11/2026. A situação de cada requisito está em [01-requi
 | Servidores | Serviço systemd para o emulador IoT subir sozinho | Hoje roda à mão |
 | Servidores | Implantar e monitorar o IoT2 (10.0.10.20) no Zabbix | Hoje só o IoT1 é monitorado |
 | Servidores | Teste de reinicialização de todas as VMs e do switch | Confirma a persistência das rotas e dos serviços |
-| Servidores | Painéis do Grafana | Opcional; já está instalado |
 | Rede / Servidores | Monitorar switch e firewall por SNMP | Itens no Zabbix |
-| Rede / Servidores | Remover as placas temporárias de internet (SRV-LINUX, SRV-WIN e IoT) | Quando o firewall entregar a saída de internet |
+| Rede / Servidores | Remover as placas temporárias de internet (SRV-LINUX, SRV-WIN e IoT) | Quando o firewall entregar a saída de internet; depois conferir com `ip -br a` que cada máquina usa só a rede do projeto |
 | Rede / Servidores | Filial completa, com o IoT3 (10.1.10.10) e alarme, e host `IOT-FILIAL` no Zabbix | O alarme precisa soar nos dois escritórios |
 | Rede / Servidores | Definir o servidor e as faixas de DHCP das VLANs 5 e 8 e dos PCs da filial | Endereçamento oficial é por DHCP, sem registro de quem o entrega |
 | VPN | Definir o protocolo de roteamento do anel (OSPF indicado no projeto; hoje as rotas são estáticas) e o tempo de convergência | |
-| VPN | Anel de VPN entre matriz, filial e nuvem | Falta o firewall do meio e a nuvem |
+| VPN | Anel de VPN entre matriz, filial e nuvem | Depende dos túneis matriz–meio e filial–meio e das VPNs com a nuvem |
+| Todas | Fazer backup das configurações dos firewalls antes de mudanças grandes e anexar ao relatório | Configuration > Backup no FortiGate |
+| Todas | Adicionar o `emulador.sh` e o script dos dashboards do Zabbix em `scripts/`, sem senhas nem tokens | A pasta ainda não tem scripts |
+| Todas | Adicionar a configuração dos switches em `configs/`, sem o hash do `enable secret` | Hoje só constam os firewalls |
 | Todas | Itens do [checklist de segurança](09-seguranca.md#checklist-antes-da-entrega) | Antes da entrega |

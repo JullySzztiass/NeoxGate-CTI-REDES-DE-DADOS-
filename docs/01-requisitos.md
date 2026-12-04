@@ -1,6 +1,6 @@
 # Requisitos e status
 
-A matriz abaixo relaciona os requisitos do briefing ao estado registrado em **10/11/2026** e aponta onde consultar os detalhes.
+As tabelas abaixo relacionam os requisitos do briefing ao estado registrado em **10/11/2026** e aponta onde consultar os detalhes.
 
 | Símbolo | Significado |
 |---------|-------------|
@@ -44,7 +44,7 @@ A matriz abaixo relaciona os requisitos do briefing ao estado registrado em **10
 
 | Requisito | Situação | Onde |
 |-----------|----------|------|
-| Anel entre matriz, filial e nuvem, mantendo a comunicação se um link falhar | :hourglass_flowing_sand: Depende do firewall do meio e da filial | [VPN](07-vpn.md) |
+| Anel entre matriz, filial e nuvem, mantendo a comunicação se um link falhar | :hourglass_flowing_sand: Depende dos túneis matriz–meio e filial–meio e das VPNs com a nuvem | [VPN](07-vpn.md) |
 
 ## Aplicação
 

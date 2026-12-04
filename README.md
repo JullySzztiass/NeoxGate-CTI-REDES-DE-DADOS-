@@ -21,7 +21,7 @@
 </p>
 
 > :warning: **Projeto em desenvolvimento**  
-> Documentação atualizada em 01/12/2026, com base nos registros técnicos de 10/11/2026.
+> Documentação atualizada em 04/12/2026, com base nos registros técnicos de 10/11/2026.
 
 ## Descrição
 
@@ -45,7 +45,7 @@ A solução demonstra como uma organização pode:
 
 <p align="center">
   <img src="./imagens/diagrama-prototipo-matriz.jpg" alt="Diagrama do protótipo 1.2 da matriz" width="100%" />
-  <br><sub>Diagrama do protótipo 1.2 · Matriz</sub>
+  <br><sub>Diagrama do protótipo 1.2 · Matriz (referência inicial; o ambiente implantado segue os documentos abaixo)</sub>
 </p>
 
 | VLAN | Uso | Faixa |
@@ -93,7 +93,7 @@ Detalhe por requisito em [docs/01-requisitos.md](docs/01-requisitos.md).
 ├── LICENSE
 ├── docs/        documentação por tema (01 a 10)
 ├── configs/     configurações dos firewalls, sem senhas
-├── scripts/     scripts do projeto (emulador IoT, dashboards do Zabbix)
+├── scripts/     a preencher: emulador IoT e dashboards do Zabbix
 └── imagens/     diagramas e evidências
 ```
 

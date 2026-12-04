@@ -48,7 +48,7 @@ Detalhes de cada firewall em [06-firewalls.md](06-firewalls.md).
 | Matriz ↔ Nuvem | 169.254.10.0/30 e 169.254.10.4/30 | definidas pela AWS |
 | Filial ↔ Nuvem | 169.254.11.0/30 e 169.254.11.4/30 | definidas pela AWS |
 
-A faixa 172.31.0.12/30 foi proposta porque a tabela original previa uma só faixa para o trecho matriz–filial e agora são dois túneis; ela depende da aprovação do grupo. As faixas 169.254.x.x vêm do desenho original, por causa da AWS.
+A faixa 172.31.0.12/30 é uma proposta e depende da aprovação do grupo. As faixas 169.254.x.x são as do desenho original, definidas pela AWS.
 
 ### Rede da escola (laboratório)
 

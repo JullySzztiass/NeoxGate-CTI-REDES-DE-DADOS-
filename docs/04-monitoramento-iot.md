@@ -45,7 +45,7 @@ O nome do host `Zabbix server` é o mesmo Hostname do agente, porque os itens de
 
 | Host | Itens |
 |------|-------|
-| `IOT-MATRIZ` (grupo IoT) | Quatro itens trapper: `sensor.pir`, `sensor.ldr`, `sensor.dist` e `sensor.alarme` |
+| `IOT-MATRIZ` (IoT1, grupo IoT) | Quatro itens trapper: `sensor.pir`, `sensor.ldr`, `sensor.dist` e `sensor.alarme` |
 | `Zabbix server` (o próprio SRV-LINUX) | Portas 514/UDP, 1883/TCP e 80/TCP, o processo da ponte e quatro itens de log: alarmes do IoT, 403 do Apache, erros do Apache e falhas de login SSH |
 
 ### Alertas (triggers)

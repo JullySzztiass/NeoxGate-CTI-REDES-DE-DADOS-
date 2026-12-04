@@ -2,7 +2,7 @@
 
 ## Switch da matriz
 
-`SW-MATRIZ` (Cisco WS-C2960S-24TD-L), com as VLANs 3, 5, 8 e 10 criadas. Substitui o switch virtual em Open vSwitch usado no protótipo.
+`SW-MATRIZ` (Cisco WS-C2960S-24TD-L), com as VLANs 3, 5, 8 e 10 criadas.
 
 | Porta | Função | Configuração |
 |-------|--------|--------------|
@@ -12,18 +12,9 @@
 | Gi4/0/4 | TI | Acesso, VLAN 8 |
 | Gi4/0/5 | IoT físico | Acesso, VLAN 10 |
 
-O switch separa o tráfego por função: VLAN 3 (servidores), VLAN 5 (colaboradores), VLAN 8 (TI) e VLAN 10 (IoT).
-
 ## Switch da filial
 
 Cisco Catalyst 2960-S (`SW-FILIAL-CTI`). A configuração inicial já foi aplicada, mas é **provisória**: as conexões e as VLANs ainda precisam ser validadas antes de o equipamento ser considerado pronto.
-
-| Item | Valor |
-|------|-------|
-| Modelo | Cisco Catalyst 2960-S |
-| Hostname | `SW-FILIAL-CTI` |
-| Acesso de gerência | Console, com usuário local `admin` |
-| Status | Configuração inicial provisória |
 
 ### O que foi configurado
 
@@ -48,4 +39,4 @@ Cisco Catalyst 2960-S (`SW-FILIAL-CTI`). A configuração inicial já foi aplica
 
 As portas não utilizadas permanecem desativadas para reduzir a superfície de acesso à rede.
 
-**Pendências do switch da filial:** função das cinco portas, VLAN dos PCs e separação da rede IoT, link com o firewall, decisão sobre SSH e conferência e gravação da configuração. A lista completa está em [10-pendencias.md](10-pendencias.md).
+Pendências do switch da filial em [10-pendencias.md](10-pendencias.md).

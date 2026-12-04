@@ -66,7 +66,6 @@ A configuração da filial não depende do Kali: os blocos de CLI podem ser cola
 | Listar proposals aceitos | `set proposal ?` dentro do `edit` | Meio |
 | Conferir a interface do túnel | `show system interface VPN-MEIO-MTZ` | Meio |
 | Políticas e serviços | `show firewall policy`, `show firewall service custom` | Matriz |
-| Seguir um fluxo (syslog) | `diagnose debug flow filter saddr 10.0.10.10`, `daddr 10.0.3.20`, `dport 514`, `diagnose debug flow trace start 20` | Matriz |
 | ARP e camada 2 na filial | `get system arp`, `diagnose sniffer packet lan1 'arp or icmp' 4 10` | Filial |
 | Licença e versão | `get system status` | Meio |
 | Rotas e internet | `get router info routing-table all`, `execute ping 8.8.8.8` | Matriz |

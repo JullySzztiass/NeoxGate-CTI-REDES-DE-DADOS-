@@ -30,9 +30,9 @@ O `vSwitch-lab` tem os port groups `Vlan3-SRV` (ID 0, VLAN 3 chega sem tag como 
 | SRV-LINUX - NeoxGate | Debian 12 | 2 GB | `Vlan3-SRV` e `VM Network` (placa temporária) |
 | IoT - NeoxGate | Debian 12 | 2 vCPU, 2 GB, disco de 8 GB | `Vlan10-iot` e `VM Network` (placa temporária) |
 
-As placas temporárias na `VM Network` dão internet às VMs e serão removidas quando o firewall entregar a saída (ver [pendências](10-pendencias.md)). A VM `DOCKER-TOMCAT` que aparece no ESXi pertence a outro grupo.
+As placas temporárias na `VM Network` dão internet às VMs e serão removidas quando o firewall entregar a saída (ver [pendências](10-pendencias.md)).
 
-O disco do Windows foi migrado de Thick para Thin exportando e importando a VM com o `ovftool`, liberando cerca de 65 GB.
+O disco do Windows foi migrado de Thick para Thin exportando e importando a VM com o `ovftool`, liberando cerca de 65 GB (integridade conferida por hash SHA256).
 
 ## Active Directory
 
@@ -65,7 +65,7 @@ Debian 12 (`srv-linux.ad.neoxgate.lab`) concentra aplicação, banco, MQTT, sysl
 
 Roda no Apache em `/clientes` e permite o cadastro de clientes no banco `appclientes` (MariaDB, usuário próprio). O banco é local; a migração para a nuvem está nas [pendências](10-pendencias.md).
 
-**Controle de acesso.** O arquivo `appclientes.conf` do Apache usa `Require ip` para liberar somente as VLANs 5 e 8 e o próprio servidor. A VLAN 3 recebe `403 Forbidden`, como o briefing pede. A prova está no acesso feito a partir do `SRV-WIN` (VLAN 3); para demonstrar a aplicação funcionando, o acesso precisa vir de uma máquina das VLANs 5 ou 8.
+**Controle de acesso.** O arquivo `appclientes.conf` do Apache usa `Require ip` para liberar somente as VLANs 5 e 8 e o próprio servidor. A VLAN 3 recebe `403 Forbidden`, como o briefing pede.
 
 **Limitação.** A aplicação não tem login, então os logs do Apache registram só o IP de origem e não quem acessou. Detalhes e impacto na LGPD em [segurança](09-seguranca.md#limitações-a-documentar).
 
@@ -77,4 +77,3 @@ Roda no Apache em `/clientes` e permite o cadastro de clientes no banco `appclie
 | DNS do AD | `nslookup ad.neoxgate.lab` devolve só 10.0.3.10 |
 | Ingresso do Linux no domínio | `realm list` com `kerberos-member`; `Get-ADComputer` lista o SRV-LINUX |
 | Controle de acesso da aplicação | O SRV-WIN (VLAN 3) recebe `403 Forbidden` em `/clientes` |
-| Migração do Windows para Thin | Hash SHA256 igual ao do manifesto; VM importada com o AD funcionando |
